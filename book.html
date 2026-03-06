@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Reading Room</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black transition-colors duration-500">
+
+    <div class="flex flex-col items-center justify-center min-h-screen p-6">
+        
+        <div class="max-w-2xl text-center">
+            <h1 class="text-4xl font-bold mb-6">The Midnight Library</h1>
+            <p class="text-lg mb-8 leading-relaxed">
+                "Reading is a conversation. All books talk. But a good book listens as well." 
+                Enjoy your stay in our digital reading room. Adjust the lighting to your comfort.
+            </p>
+
+            <button id="lightBtn" class="px-8 py-3 rounded-full font-semibold border-2 border-black hover:bg-black hover:text-white transition-all">
+                Turn Off Lights
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const btn = document.getElementById('lightBtn');
+        
+        // Track the "State" (Is the light on? Initial is true)
+        let isLightOn = true;
+
+        btn.addEventListener('click', () => {
+            // 1. Toggle Tailwind classes on the body
+            // This swaps white for dark grey and black text for white text
+            document.body.classList.toggle('bg-slate-900');
+            document.body.classList.toggle('text-white');
+            
+            // 2. Toggle button styles to keep them visible
+            btn.classList.toggle('border-white');
+            btn.classList.toggle('hover:bg-white');
+            btn.classList.toggle('hover:text-black');
+
+            // 3. Update the State and Change Button Text
+            if (isLightOn) {
+                btn.innerText = "Turn On Lights";
+                isLightOn = false; // The light is now off
+            } else {
+                btn.innerText = "Turn Off Lights";
+                isLightOn = true; // The light is now back on
+            }
+        });
+    </script>
+
+</body>
+</html>
